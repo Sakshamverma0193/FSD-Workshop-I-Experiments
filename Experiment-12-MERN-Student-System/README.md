@@ -1,0 +1,165 @@
+# Experiment 12: Student Management System Using MERN, Docker and Render (Value Added)
+
+- **Course Outcome:** CO5
+- **Knowledge Level:** K6 (Create)
+- **Curriculum Exp. No.:** 12
+
+## Aim / Problem Statement
+
+Create a full-stack Student Management System using React (Vite), Express, and MongoDB, prepare Docker configuration for the services, and prepare deployment configuration for Render.
+
+## Objectives
+
+- Design a decoupled full-stack MERN architecture (`backend/` and `frontend/`).
+- Build accessible React components to list, add, and delete students with loading, empty, success, and error states.
+- Integrate React with Express REST APIs and MongoDB persistence using Mongoose.
+- Configure CORS, environment variables, Dockerfiles, `docker-compose.yml`, and `render.yaml`.
+
+## Architecture & Folder Structure
+
+```text
+Experiment-12-MERN-Student-System/
+├── README.md
+├── docker-compose.yml
+├── render.yaml
+├── backend/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .env.example
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   ├── server.js
+│   ├── models/Student.js
+│   └── routes/students.js
+└── frontend/
+    ├── package.json
+    ├── package-lock.json
+    ├── .env.example
+    ├── .dockerignore
+    ├── Dockerfile
+    ├── nginx.conf
+    ├── index.html
+    ├── vite.config.js
+    └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── App.css
+        ├── components/
+        │   ├── StudentForm.jsx
+        │   └── StudentList.jsx
+        └── services/
+            └── studentService.js
+```
+
+## Backend API Endpoints
+
+| Method | Endpoint | Description | Success |
+|---|---|---|---|
+| `GET` | `/health` | Health check returning `{ "status": "ok" }` | `200 OK` |
+| `GET` | `/api/students` | List all students | `200 OK` |
+| `POST` | `/api/students` | Create a new student | `201 Created` |
+| `PUT` | `/api/students/:id` | Update a student (extension) | `200 OK` |
+| `DELETE` | `/api/students/:id` | Delete a student | `200 OK` |
+
+## Environment Variables
+
+### Backend (`backend/.env.example`)
+
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/studentDB
+CLIENT_ORIGIN=http://localhost:5173
+```
+
+### Frontend (`frontend/.env.example`)
+
+```env
+VITE_API_BASE_URL=http://localhost:5000
+```
+
+> **Security:** Vite embeds `VITE_` variables into the client JavaScript bundle. **Never** place database URIs, passwords, or API keys in `VITE_` variables.
+
+## Local Setup & Run
+
+### 1. Start the Backend
+
+```bash
+cd Experiment-12-MERN-Student-System/backend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+### 2. Start the Frontend (in a second terminal)
+
+```bash
+cd Experiment-12-MERN-Student-System/frontend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+Open `http://localhost:5173`. Add a student, refresh the page to verify MongoDB persistence, and delete a student.
+
+## Docker Orchestration (Prepared)
+
+Once Docker Desktop (with WSL2) is installed:
+
+```bash
+cd Experiment-12-MERN-Student-System
+docker compose up --build
+```
+
+Stop and remove containers with `docker compose down`.
+
+## Render Deployment (Prepared — Not Yet Deployed)
+
+A Render blueprint is provided in [`render.yaml`](./render.yaml). Deployment has **not** been executed because creating public cloud services and configuring MongoDB Atlas credentials require your explicit approval.
+
+Steps when ready to deploy:
+
+1. Create a MongoDB Atlas cluster, limited-privilege database user, and scoped IP access rule.
+2. Connect this repository in Render using **Blueprint** (`render.yaml`) or create two services manually:
+   - **Backend Web Service:** Root directory `Experiment-12-MERN-Student-System/backend`, env vars `PORT`, `MONGODB_URI`, and `CLIENT_ORIGIN` (set to the deployed frontend URL).
+   - **Frontend Static Site:** Root directory `Experiment-12-MERN-Student-System/frontend`, build command `npm ci && npm run build`, publish directory `dist`, build env var `VITE_API_BASE_URL` (set to the deployed backend URL).
+3. Rebuild/redeploy the frontend whenever `VITE_API_BASE_URL` changes.
+4. Test adding, refreshing (verifying MongoDB Atlas persistence), and deleting a student from the live URL.
+
+- **Live Deployment URL:** *Not yet deployed*
+
+## Actual Verification Performed
+
+- **Environment:** Windows PowerShell, Node.js `v24.13.1`, npm `11.8.0`, local MongoDB Server `9.0`, Vite production build, Chrome
+- **Local Full-Stack Verification:**
+  - `GET /health` returned `200 OK` `{ "status": "ok" }`
+  - `Access-Control-Allow-Origin` returned `http://localhost:5173` matching `CLIENT_ORIGIN`
+  - `POST /api/students`, `GET /api/students`, and `DELETE /api/students/:id` verified against live local MongoDB Server `9.0`
+  - Production frontend built cleanly with `npm run build` (`vite build`)
+  - Live Chrome screenshot captured showing React frontend fetching persisted records from Express + MongoDB
+- **Docker Verification:** *Pending* (Docker Desktop / WSL2 not installed on this workstation)
+- **Render Deployment:** *Pending user approval and Atlas/Render configuration*
+
+## Output Screenshot
+
+- [`../output/Experiment-12.png`](../output/Experiment-12.png) — Live MERN Student Management System UI displaying records fetched from Express + MongoDB
+
+## Common Errors and Troubleshooting
+
+- **CORS error in browser console**: Ensure backend `CLIENT_ORIGIN` matches the exact frontend origin (no trailing slash), e.g., `http://localhost:5173`.
+- **Frontend calls wrong API URL after deploying**: Update `VITE_API_BASE_URL` and **rebuild/redeploy** the frontend because Vite bakes env vars at build time.
+- **`MONGODB_URI is not set`**: Copy `backend/.env.example` to `backend/.env` and configure your MongoDB URI.
+
+## Result
+
+The MERN Student Management System (React + Vite frontend, Express + Mongoose backend, Docker configuration, and Render deployment blueprint) was implemented and verified locally end-to-end against MongoDB Server `9.0`. Docker container execution and public Render deployment remain pending prerequisites (Docker Desktop installation and explicit user approval).
+
+## Viva Preparation
+
+1. **Why is CORS required between Vite (`:5173`) and Express (`:5000`)?**  
+   They run on different origins (different ports). Browsers block cross-origin `fetch()` responses unless the server explicitly permits the frontend origin via `Access-Control-Allow-Origin`.
+2. **Why must secrets never be placed in `VITE_` environment variables?**  
+   Vite statically replaces `import.meta.env.VITE_*` in the compiled JavaScript shipped to every user's browser.
+3. **Why rebuild the frontend after changing `VITE_API_BASE_URL`?**  
+   Because Vite reads env variables at build time, not dynamically at runtime inside the browser.
+4. **How do you prove data is persisted in MongoDB and not just React state?**  
+   Refresh the browser page (`F5`): React state resets, so any record still displayed was fetched fresh from the backend API and MongoDB.
