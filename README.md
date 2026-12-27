@@ -32,8 +32,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 
 | Exp. | Folder | Purpose | Status | Verified | Screenshot | Commit/Push |
 |---|---|---|---|---|---|---|
-| 01 | [`Experiment-01-Event-Loop/`](./Experiment-01-Event-Loop/) | Custom `EventEmitter`, DOM-like click simulation, event loop ordering | Verified | Yes | Yes | Committed |
-| 02 | [`Experiment-02-File-Handling/`](./Experiment-02-File-Handling/) | Async file CRUD using Node.js `fs/promises` | Not started | No | No | No |
+| 01 | [`Experiment-01-Event-Loop/`](./Experiment-01-Event-Loop/) | Custom `EventEmitter`, DOM-like click simulation, event loop ordering | Pushed | Yes | Yes | Yes (`6255d1d`) |
+| 02 | [`Experiment-02-File-Handling/`](./Experiment-02-File-Handling/) | Async file CRUD using Node.js `fs/promises` | Verified | Yes | Yes | Committed |
 | 03 | [`Experiment-03-HTTP-Server/`](./Experiment-03-HTTP-Server/) | Basic HTTP server with status `200`, headers, and `Hello World` | Not started | No | No | No |
 | 04 | [`Experiment-04-GraphQL-API/`](./Experiment-04-GraphQL-API/) | GraphQL API with Express and GraphiQL | Not started | No | No | No |
 | 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Not started | No | No | No |
@@ -64,6 +64,7 @@ Each experiment is self-contained inside its own directory. Open the experiment'
 Genuine runtime output screenshots will be listed here as each experiment is verified:
 
 - [`Experiment-01.png`](./output/Experiment-01.png) — Node.js EventEmitter & Event Loop output
+- [`Experiment-02.png`](./output/Experiment-02.png) — Node.js `fs/promises` file & directory CRUD output
 
 ## Git Workflow & Commit Convention
 
