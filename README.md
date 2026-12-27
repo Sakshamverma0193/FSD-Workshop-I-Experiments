@@ -40,8 +40,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Pushed | Yes | Yes | Yes (`ce73291`) |
 | 07 | [`Experiment-07-MongoDB-Setup/`](./Experiment-07-MongoDB-Setup/) | Create `studentDB` database and `students` collection | Pushed | Yes | Yes | Yes (`2166f67`) |
 | 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Pushed | Yes | Yes | Yes (`caf72c8`) |
-| 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Verified | Yes | Yes | Committed |
-| 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Not started | No | No | No |
+| 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Pushed | Yes | Yes | Yes (`31873ef`) |
+| 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Verified | Yes | Yes | Committed |
 | 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Not started | No | No | No |
 | 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Not started | No | No | No |
 
@@ -79,6 +79,7 @@ Genuine runtime output screenshots will be listed here as each experiment is ver
 - [`Experiment-09-GET.png`](./output/Experiment-09-GET.png) — Express/Mongoose `GET /students` (`200 OK`)
 - [`Experiment-09-PUT.png`](./output/Experiment-09-PUT.png) — Express/Mongoose `PUT /students/:id` (`200 OK`)
 - [`Experiment-09-DELETE.png`](./output/Experiment-09-DELETE.png) — Express/Mongoose `DELETE /students/:id` (`200 OK`)
+- [`Experiment-10.png`](./output/Experiment-10.png) — Git remote, sequential commit log, and `.env`/`node_modules` audit
 
 ## Git Workflow & Commit Convention
 
