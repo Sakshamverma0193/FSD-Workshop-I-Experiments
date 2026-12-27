@@ -1,1 +1,88 @@
-# FSD-Workshop-I-Experiments
+# FSD Workshop-I Experiments
+
+Practical work repository for **FSD Workshop-I (25VA351)**, **B.Tech 2nd Year – Electronics & Communication Engineering (ECE)**, **ABES Engineering College, Ghaziabad**, Session **2026–27**.
+
+## Student Details
+
+- **Name:** [Student Name]
+- **Roll Number:** [Roll Number]
+- **Branch:** [Branch: ECE]
+- **Section:** [Section]
+- **Course Code:** 25VA351
+- **Session:** 2026–27
+- **Repository:** https://github.com/Sakshamverma0193/FSD-Workshop-I-Experiments
+
+## Repository Overview
+
+This repository contains 12 independent experiments progressing from Node.js core fundamentals (Event Loop, File System, HTTP Server, GraphQL, CRUD routing, Express static HTML) to MongoDB persistence (`mongosh`, Mongoose REST API), Git/GitHub submission workflow, Docker containerization, and a full-stack MERN Student Management System prepared for Docker and Render deployment.
+
+All genuine runtime screenshots are saved in the root [`output/`](./output/) directory.
+
+## Technology Stack
+
+- **Runtime & Package Manager:** Node.js `v24.13.1`, npm `11.8.0`
+- **Backend Frameworks & Libraries:** Express.js, GraphQL, Mongoose, CORS, dotenv
+- **Database:** MongoDB Server 9.0 / MongoDB Atlas, `mongosh`
+- **Frontend (Exp 12):** React + Vite
+- **API Testing:** Postman / `curl`
+- **Version Control:** Git `2.51.1.windows.1`, GitHub
+- **Containerization & Deployment:** Docker, Render (pending user approval/deployment)
+
+## Experiments Index & Progress
+
+| Exp. | Folder | Purpose | Status | Verified | Screenshot | Commit/Push |
+|---|---|---|---|---|---|---|
+| 01 | [`Experiment-01-Event-Loop/`](./Experiment-01-Event-Loop/) | Custom `EventEmitter`, DOM-like click simulation, event loop ordering | Verified | Yes | Yes | Committed |
+| 02 | [`Experiment-02-File-Handling/`](./Experiment-02-File-Handling/) | Async file CRUD using Node.js `fs/promises` | Not started | No | No | No |
+| 03 | [`Experiment-03-HTTP-Server/`](./Experiment-03-HTTP-Server/) | Basic HTTP server with status `200`, headers, and `Hello World` | Not started | No | No | No |
+| 04 | [`Experiment-04-GraphQL-API/`](./Experiment-04-GraphQL-API/) | GraphQL API with Express and GraphiQL | Not started | No | No | No |
+| 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Not started | No | No | No |
+| 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Not started | No | No | No |
+| 07 | [`Experiment-07-MongoDB-Setup/`](./Experiment-07-MongoDB-Setup/) | Create `studentDB` database and `students` collection | Not started | No | No | No |
+| 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Not started | No | No | No |
+| 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Not started | No | No | No |
+| 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Not started | No | No | No |
+| 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Not started | No | No | No |
+| 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Not started | No | No | No |
+
+*Allowed statuses:* `Not started`, `In progress`, `Blocked`, `Implemented`, `Verified`, `Committed`, `Pushed`.
+
+## Prerequisites
+
+- Node.js LTS (tested with `v24.13.1`) and npm (tested with `11.8.0`)
+- Git (tested with `2.51.1.windows.1`)
+- MongoDB Server & `mongosh` (for Experiments 07–09, 11–12)
+- Postman or `curl` (for API testing in Experiments 03–05, 09, 11–12)
+- Docker Desktop (for running containers in Experiments 11–12)
+
+## How to Run
+
+Each experiment is self-contained inside its own directory. Open the experiment's `README.md` linked in the table above for exact setup, run, verification, and troubleshooting steps.
+
+## Output Screenshots
+
+Genuine runtime output screenshots will be listed here as each experiment is verified:
+
+- [`Experiment-01.png`](./output/Experiment-01.png) — Node.js EventEmitter & Event Loop output
+
+## Git Workflow & Commit Convention
+
+Each experiment is implemented, run, verified, screenshot-captured, documented, committed, and pushed to `origin/main` separately before starting the next:
+
+```bash
+git status
+git add Experiment-XX-Folder output/Experiment-XX*.png README.md
+git diff --cached
+git commit -m "Experiment XX: concise description"
+git push origin main
+```
+
+## Security Note
+
+- `.env`, `.env.*` (except `.env.example`), `node_modules/`, build outputs, and OS metadata files are excluded via `.gitignore`.
+- Never commit database passwords, Atlas connection strings, API keys, or tokens.
+- Only placeholder values appear in `.env.example` files.
+
+## Experiment 12 Deployment
+
+- **Live URL:** Not yet deployed (pending user approval and Render configuration).

@@ -1,0 +1,17 @@
+{
+  "name": "experiment-01-event-loop",
+  "version": "1.0.0",
+  "description": "Experiment 01: Node.js Event-Driven Programming and Event Loop",
+  "type": "module",
+  "main": "event-demo.js",
+  "scripts": {
+    "start": "node event-demo.js"
+  },
+  "keywords": [
+    "nodejs",
+    "eventemitter",
+    "event-loop",
+    "fsd-workshop-i"
+  ],
+  "license": "ISC"
+}
