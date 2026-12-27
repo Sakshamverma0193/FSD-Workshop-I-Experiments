@@ -39,8 +39,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Pushed | Yes | Yes | Yes (`c76c493`) |
 | 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Pushed | Yes | Yes | Yes (`ce73291`) |
 | 07 | [`Experiment-07-MongoDB-Setup/`](./Experiment-07-MongoDB-Setup/) | Create `studentDB` database and `students` collection | Pushed | Yes | Yes | Yes (`2166f67`) |
-| 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Verified | Yes | Yes | Committed |
-| 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Not started | No | No | No |
+| 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Pushed | Yes | Yes | Yes (`caf72c8`) |
+| 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Verified | Yes | Yes | Committed |
 | 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Not started | No | No | No |
 | 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Not started | No | No | No |
 | 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Not started | No | No | No |
@@ -75,6 +75,10 @@ Genuine runtime output screenshots will be listed here as each experiment is ver
 - [`Experiment-06-routes.png`](./output/Experiment-06-routes.png) — Route verification for `/`, `/about`, `/contact`, and `/services` (`404`)
 - [`Experiment-07.png`](./output/Experiment-07.png) — Live `mongosh` session creating `studentDB.students`
 - [`Experiment-08.png`](./output/Experiment-08.png) — Live `mongosh` CRUD (`insertMany`, `$gt`, `$set`, `deleteOne`)
+- [`Experiment-09-POST.png`](./output/Experiment-09-POST.png) — Express/Mongoose `POST /students` (`201 Created`)
+- [`Experiment-09-GET.png`](./output/Experiment-09-GET.png) — Express/Mongoose `GET /students` (`200 OK`)
+- [`Experiment-09-PUT.png`](./output/Experiment-09-PUT.png) — Express/Mongoose `PUT /students/:id` (`200 OK`)
+- [`Experiment-09-DELETE.png`](./output/Experiment-09-DELETE.png) — Express/Mongoose `DELETE /students/:id` (`200 OK`)
 
 ## Git Workflow & Commit Convention
 
