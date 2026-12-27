@@ -43,7 +43,7 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Pushed | Yes | Yes | Yes (`31873ef`) |
 | 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Pushed | Yes | Yes | Yes (`205b994`) |
 | 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Blocked | No (Docker/WSL2 not installed) | Pending | Yes (`3a2bfe6`) |
-| 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Verified (Local) | Yes (Local MERN); Docker/Render pending | Yes | Committed |
+| 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Pushed (Local Verified) | Yes (Local MERN); Docker/Render pending | Yes | Yes (`a5f4484`) |
 
 *Allowed statuses:* `Not started`, `In progress`, `Blocked`, `Implemented`, `Verified`, `Committed`, `Pushed`.
 
