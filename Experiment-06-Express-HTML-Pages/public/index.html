@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page | FSD Workshop-I</title>
+  <style>
+    body { font-family: "Segoe UI", Arial, sans-serif; max-width: 760px; margin: 48px auto; padding: 0 20px; color: #1e293b; background: #f8fafc; }
+    nav { display: flex; gap: 16px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #cbd5e1; }
+    nav a { text-decoration: none; color: #0f4c81; font-weight: 600; }
+    nav a[aria-current="page"] { text-decoration: underline; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Primary navigation">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+    <a href="/services">Services (404 Test)</a>
+  </nav>
+  <main class="card">
+    <h1>Home Page</h1>
+    <p>Welcome to Experiment 06 of <strong>FSD Workshop-I (25VA351)</strong>.</p>
+    <p>This HTML file is read asynchronously from <code>public/index.html</code> using Node.js <code>fs/promises</code> and served by Express.js.</p>
+  </main>
+</body>
+</html>

@@ -36,8 +36,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | 02 | [`Experiment-02-File-Handling/`](./Experiment-02-File-Handling/) | Async file CRUD using Node.js `fs/promises` | Pushed | Yes | Yes | Yes (`43602c6`) |
 | 03 | [`Experiment-03-HTTP-Server/`](./Experiment-03-HTTP-Server/) | Basic HTTP server with status `200`, headers, and `Hello World` | Pushed | Yes | Yes | Yes (`b9ed066`) |
 | 04 | [`Experiment-04-GraphQL-API/`](./Experiment-04-GraphQL-API/) | GraphQL API with Express and GraphiQL | Pushed | Yes | Yes | Yes (`5d1f7c8`) |
-| 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Verified | Yes | Yes | Committed |
-| 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Not started | No | No | No |
+| 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Pushed | Yes | Yes | Yes (`c76c493`) |
+| 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Verified | Yes | Yes | Committed |
 | 07 | [`Experiment-07-MongoDB-Setup/`](./Experiment-07-MongoDB-Setup/) | Create `studentDB` database and `students` collection | Not started | No | No | No |
 | 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Not started | No | No | No |
 | 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Not started | No | No | No |
@@ -71,6 +71,8 @@ Genuine runtime output screenshots will be listed here as each experiment is ver
 - [`Experiment-05-POST.png`](./output/Experiment-05-POST.png) — HTTP `POST /students` response (`201 Created`)
 - [`Experiment-05-PUT.png`](./output/Experiment-05-PUT.png) — HTTP `PUT /students/:id` response
 - [`Experiment-05-DELETE.png`](./output/Experiment-05-DELETE.png) — HTTP `DELETE /students/:id` and post-delete `GET` check
+- [`Experiment-06.png`](./output/Experiment-06.png) — Browser view of Express Home Page (`/`)
+- [`Experiment-06-routes.png`](./output/Experiment-06-routes.png) — Route verification for `/`, `/about`, `/contact`, and `/services` (`404`)
 
 ## Git Workflow & Commit Convention
 
