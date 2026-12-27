@@ -33,8 +33,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | Exp. | Folder | Purpose | Status | Verified | Screenshot | Commit/Push |
 |---|---|---|---|---|---|---|
 | 01 | [`Experiment-01-Event-Loop/`](./Experiment-01-Event-Loop/) | Custom `EventEmitter`, DOM-like click simulation, event loop ordering | Pushed | Yes | Yes | Yes (`6255d1d`) |
-| 02 | [`Experiment-02-File-Handling/`](./Experiment-02-File-Handling/) | Async file CRUD using Node.js `fs/promises` | Verified | Yes | Yes | Committed |
-| 03 | [`Experiment-03-HTTP-Server/`](./Experiment-03-HTTP-Server/) | Basic HTTP server with status `200`, headers, and `Hello World` | Not started | No | No | No |
+| 02 | [`Experiment-02-File-Handling/`](./Experiment-02-File-Handling/) | Async file CRUD using Node.js `fs/promises` | Pushed | Yes | Yes | Yes (`43602c6`) |
+| 03 | [`Experiment-03-HTTP-Server/`](./Experiment-03-HTTP-Server/) | Basic HTTP server with status `200`, headers, and `Hello World` | Verified | Yes | Yes | Committed |
 | 04 | [`Experiment-04-GraphQL-API/`](./Experiment-04-GraphQL-API/) | GraphQL API with Express and GraphiQL | Not started | No | No | No |
 | 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Not started | No | No | No |
 | 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Not started | No | No | No |
@@ -65,6 +65,7 @@ Genuine runtime output screenshots will be listed here as each experiment is ver
 
 - [`Experiment-01.png`](./output/Experiment-01.png) — Node.js EventEmitter & Event Loop output
 - [`Experiment-02.png`](./output/Experiment-02.png) — Node.js `fs/promises` file & directory CRUD output
+- [`Experiment-03.png`](./output/Experiment-03.png) — Basic HTTP server startup and `curl -i` response
 
 ## Git Workflow & Commit Convention
 

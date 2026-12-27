@@ -1,0 +1,17 @@
+{
+  "name": "experiment-03-http-server",
+  "version": "1.0.0",
+  "description": "Experiment 03: Creating a Basic HTTP Server Using Node.js",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "http",
+    "server",
+    "fsd-workshop-i"
+  ],
+  "license": "ISC"
+}
