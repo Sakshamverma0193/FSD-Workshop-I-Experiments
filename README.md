@@ -38,8 +38,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | 04 | [`Experiment-04-GraphQL-API/`](./Experiment-04-GraphQL-API/) | GraphQL API with Express and GraphiQL | Pushed | Yes | Yes | Yes (`5d1f7c8`) |
 | 05 | [`Experiment-05-CRUD-Routes/`](./Experiment-05-CRUD-Routes/) | In-memory GET/POST/PUT/DELETE routes using Node `http` | Pushed | Yes | Yes | Yes (`c76c493`) |
 | 06 | [`Experiment-06-Express-HTML-Pages/`](./Experiment-06-Express-HTML-Pages/) | Express server serving separate HTML files via `fs` | Pushed | Yes | Yes | Yes (`ce73291`) |
-| 07 | [`Experiment-07-MongoDB-Setup/`](./Experiment-07-MongoDB-Setup/) | Create `studentDB` database and `students` collection | Verified | Yes | Yes | Committed |
-| 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Not started | No | No | No |
+| 07 | [`Experiment-07-MongoDB-Setup/`](./Experiment-07-MongoDB-Setup/) | Create `studentDB` database and `students` collection | Pushed | Yes | Yes | Yes (`2166f67`) |
+| 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Verified | Yes | Yes | Committed |
 | 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Not started | No | No | No |
 | 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Not started | No | No | No |
 | 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Not started | No | No | No |
@@ -74,6 +74,7 @@ Genuine runtime output screenshots will be listed here as each experiment is ver
 - [`Experiment-06.png`](./output/Experiment-06.png) — Browser view of Express Home Page (`/`)
 - [`Experiment-06-routes.png`](./output/Experiment-06-routes.png) — Route verification for `/`, `/about`, `/contact`, and `/services` (`404`)
 - [`Experiment-07.png`](./output/Experiment-07.png) — Live `mongosh` session creating `studentDB.students`
+- [`Experiment-08.png`](./output/Experiment-08.png) — Live `mongosh` CRUD (`insertMany`, `$gt`, `$set`, `deleteOne`)
 
 ## Git Workflow & Commit Convention
 
