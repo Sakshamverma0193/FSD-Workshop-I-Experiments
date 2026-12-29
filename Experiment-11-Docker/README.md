@@ -79,7 +79,9 @@ GET http://localhost:3000/
   - Docker Desktop (`C:\Program Files\Docker\Docker\Docker Desktop.exe`): Not installed
   - WSL2 (`wsl --status`): Windows Subsystem for Linux is not installed
 - **What Is Completed:**
-  - Production-ready `Dockerfile`, `.dockerignore`, `.env.example`, and standalone verified REST API source files copied from Experiment 09 (which was already tested live against MongoDB Server 9.0 in Experiment 09).
+  - Production-ready `Dockerfile`, `.dockerignore`, `.env.example`, and standalone verified REST API source files copied from Experiment 09.
+  - Lockfile consistency verified via `npm ci --dry-run` and `npm ci --omit=dev` (84 packages, 0 vulnerabilities).
+  - Updated `server.js` to bind explicitly to `0.0.0.0` for reliable container port forwarding, and re-verified live against local MongoDB Server `9.0` (`GET /` → `{"message":"Student API is running"}`, `GET /students` → 5 records).
 - **What Is Needed to Unblock Verification & Screenshot:**
   1. Install WSL2 and **Docker Desktop** on Windows.
   2. Start Docker Desktop.

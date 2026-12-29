@@ -4,10 +4,10 @@ Practical work repository for **FSD Workshop-I (25VA351)**, **B.Tech 2nd Year â€
 
 ## Student Details
 
-- **Name:** [Student Name]
-- **Roll Number:** [Roll Number]
-- **Branch:** [Branch: ECE]
-- **Section:** [Section]
+- **Name:** Saksham Verma
+- **Roll Number:** 2500320310104
+- **Branch:** ECE
+- **Section:** A
 - **Course Code:** 25VA351
 - **Session:** 2026â€“27
 - **Repository:** https://github.com/Sakshamverma0193/FSD-Workshop-I-Experiments

@@ -131,13 +131,16 @@ Steps when ready to deploy:
 
 - **Environment:** Windows PowerShell, Node.js `v24.13.1`, npm `11.8.0`, local MongoDB Server `9.0`, Vite production build, Chrome
 - **Local Full-Stack Verification:**
+  - Lockfile consistency verified via `npm ci --dry-run` for both `backend/` and `frontend/`.
+  - Updated `backend/server.js` to bind explicitly to `0.0.0.0` and re-verified live against local MongoDB Server `9.0`.
+  - Updated `render.yaml` to specify `plan: free` explicitly on `fsd-sms-backend` and remove hardcoded `PORT` so Render injects its runtime port automatically.
   - `GET /health` returned `200 OK` `{ "status": "ok" }`
   - `Access-Control-Allow-Origin` returned `http://localhost:5173` matching `CLIENT_ORIGIN`
   - `POST /api/students`, `GET /api/students`, and `DELETE /api/students/:id` verified against live local MongoDB Server `9.0`
   - Production frontend built cleanly with `npm run build` (`vite build`)
   - Live Chrome screenshot captured showing React frontend fetching persisted records from Express + MongoDB
-- **Docker Verification:** *Pending* (Docker Desktop / WSL2 not installed on this workstation)
-- **Render Deployment:** *Pending user approval and Atlas/Render configuration*
+- **Docker Verification:** *Pending / Blocked* (Docker Desktop / WSL2 not installed on this workstation)
+- **Render Deployment:** *Pending / Blocked* (requires authenticated browser access via Chrome remote debugging, MongoDB Atlas URI, and user confirmation of Render free-tier settings)
 
 ## Output Screenshot
 
