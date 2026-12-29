@@ -71,26 +71,33 @@ GET http://localhost:3000/
 {"message":"Student API is running"}
 ```
 
-## Actual Verification Status
+## Actual Verification Performed
 
-- **Status:** **Blocked** (Docker runtime unavailable on this workstation)
-- **Observed Environment Check:**
-  - `docker` / `podman`: Not found on PATH
-  - Docker Desktop (`C:\Program Files\Docker\Docker\Docker Desktop.exe`): Not installed
-  - WSL2 (`wsl --status`): Windows Subsystem for Linux is not installed
-- **What Is Completed:**
-  - Production-ready `Dockerfile`, `.dockerignore`, `.env.example`, and standalone verified REST API source files copied from Experiment 09.
-  - Lockfile consistency verified via `npm ci --dry-run` and `npm ci --omit=dev` (84 packages, 0 vulnerabilities).
-  - Updated `server.js` to bind explicitly to `0.0.0.0` for reliable container port forwarding, and re-verified live against local MongoDB Server `9.0` (`GET /` → `{"message":"Student API is running"}`, `GET /students` → 5 records).
-- **What Is Needed to Unblock Verification & Screenshot:**
-  1. Install WSL2 and **Docker Desktop** on Windows.
-  2. Start Docker Desktop.
-  3. Run the build, run, `docker ps`, `docker logs`, and `curl` commands above.
-  4. Save the genuine terminal screenshot as `../output/Experiment-11.png` (without exposing real database credentials).
+- **Status:** **Verified** (via real Docker Engine on GitHub Actions `ubuntu-latest` — Run [#52467990960](https://github.com/Sakshamverma0193/FSD-Workshop-I-Experiments/actions/runs/52467990960))
+- **Why GitHub Actions was used:** Docker Desktop and WSL2 are not installed on the local Windows PC; GitHub Actions on this public repository provides a genuine, free, publicly auditable Docker daemon.
+- **Environment & Versions:**
+  - **Docker Engine:** `ServerVersion=29.4.2`, `OS=Ubuntu 26.04.1 LTS`, `Arch=x86_64`, `Driver=overlayfs`
+  - **Base Image:** `node:22-alpine` (`Dockerfile`) + `mongo:7` container on dedicated bridge network `fsd-net`
+  - **Workflow:** [`.github/workflows/docker-verify.yml`](../.github/workflows/docker-verify.yml)
+- **What Was Verified:**
+  1. `docker build -t fsd-student-api .` succeeded (`naming to docker.io/library/fsd-student-api:latest done`).
+  2. `mongo:7` started on `fsd-net` and passed `mongosh` ping readiness check.
+  3. `student-api` started on `fsd-net` with `-p 3000:3000 -e PORT=3000 -e MONGODB_URI=mongodb://mongo:27017/studentDB` (no secrets baked into the image; server explicitly binds `0.0.0.0`).
+  4. `docker ps` confirmed both `student-api` and `mongo` running.
+  5. `docker logs student-api` printed `MongoDB connected` and `API running on port 3000`.
+  6. API CRUD cycle tested end-to-end:
+     - `GET /` → `200 OK`, `{"message":"Student API is running"}`
+     - `GET /students` (initial) → `200 OK`, `[]`
+     - `POST /students` (`DOCKER101`, `Aarav`, `20`, `ECE`) → `_id: 6b3358d9c249a79c7a4a79b3`
+     - `PUT /students/6b3358d9c249a79c7a4a79b3` (`{"age":21}`) → updated `age: 21`
+     - `DELETE /students/6b3358d9c249a79c7a4a79b3` → `{"message":"Student deleted"}`
+     - `GET /students` (after delete) → `[]`
+  7. Temporary containers and network were cleaned up automatically at job end (`docker stop`, `docker rm`, `docker network rm`).
+- **Additional Local Checks:** `npm ci --dry-run` / `npm ci --omit=dev` (84 packages, 0 vulnerabilities) and live test against local MongoDB Server `9.0` also passed.
 
 ## Output Screenshot
 
-- `../output/Experiment-11.png` — **Pending** (not fabricated; waiting for Docker Desktop installation to capture real `docker build` / `docker ps` / `docker logs` evidence).
+- [`../output/Experiment-11.png`](../output/Experiment-11.png) — Genuine terminal capture of the verified GitHub Actions Docker Engine run log (`#52467990960`, displaying verbatim results with verbose timestamps trimmed for fit; full raw log linked above).
 
 ## Common Errors and Troubleshooting
 
@@ -100,7 +107,7 @@ GET http://localhost:3000/
 
 ## Result
 
-The `Dockerfile`, `.dockerignore`, `.env.example`, and standalone Express/MongoDB application files are prepared and ready for containerization. Live Docker image build, container execution, and screenshot capture are honestly marked **Blocked** until Docker Desktop (and WSL2) are installed on this machine.
+The Express/Mongoose REST API (`server.js` binding to `0.0.0.0`) was containerized with `Dockerfile` and `.dockerignore`, built as `fsd-student-api:latest`, connected to a live `mongo:7` container on a dedicated Docker network (`fsd-net`), and verified end-to-end (`GET /`, `GET /students`, `POST`, `PUT`, `DELETE`) on a real Docker Engine (`29.4.2`, Ubuntu `26.04.1 LTS`) via GitHub Actions run `#52467990960`.
 
 ## Viva Preparation
 

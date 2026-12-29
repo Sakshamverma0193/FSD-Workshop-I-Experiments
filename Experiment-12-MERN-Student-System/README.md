@@ -139,12 +139,22 @@ Steps when ready to deploy:
   - `POST /api/students`, `GET /api/students`, and `DELETE /api/students/:id` verified against live local MongoDB Server `9.0`
   - Production frontend built cleanly with `npm run build` (`vite build`)
   - Live Chrome screenshot captured showing React frontend fetching persisted records from Express + MongoDB
-- **Docker Verification:** *Pending / Blocked* (Docker Desktop / WSL2 not installed on this workstation)
+- **Docker Compose Verification (Verified via GitHub Actions):**
+  - Run: [#52467990960](https://github.com/Sakshamverma0193/FSD-Workshop-I-Experiments/actions/runs/52467990960) (`ubuntu-latest`, **Docker Compose `v5.1.3`**)
+  - Workflow: [`.github/workflows/docker-verify.yml`](../.github/workflows/docker-verify.yml)
+  - `docker compose config --quiet` → `VALID`
+  - `docker compose up -d --build` started `sms-mongo` (`mongo:7`), `sms-backend` (`:5000`), and `sms-frontend` (`:5173->80`)
+  - Backend logs confirmed `MongoDB connected`, `Student Management API running on port 5000`, and `CORS allowed origin: http://localhost:5173`
+  - `GET /health` (with `Origin: http://localhost:5173`) → `200 OK`, `Access-Control-Allow-Origin: http://localhost:5173`, `{"status":"ok"}`
+  - Full CRUD cycle (`POST` `COMP101`, `GET`, `PUT` age `21 → 22`, `DELETE`, post-delete `GET []`) passed (`_id: 6b3358de71c8640766348327`)
+  - Nginx frontend returned `<title>Student Management System | FSD Workshop-I</title>` on `http://localhost:5173/`
+  - Cleaned up via `docker compose down -v`
 - **Render Deployment:** *Pending / Blocked* (requires authenticated browser access via Chrome remote debugging, MongoDB Atlas URI, and user confirmation of Render free-tier settings)
 
-## Output Screenshot
+## Output Screenshots
 
-- [`../output/Experiment-12.png`](../output/Experiment-12.png) — Live MERN Student Management System UI displaying records fetched from Express + MongoDB
+- [`../output/Experiment-12.png`](../output/Experiment-12.png) — Live local MERN Student Management System UI displaying records fetched from Express + MongoDB
+- [`../output/Experiment-12-Docker.png`](../output/Experiment-12-Docker.png) — Genuine capture of the verified GitHub Actions Docker Compose run log (`#52467990960`, displaying verbatim results with verbose timestamps trimmed for fit)
 
 ## Common Errors and Troubleshooting
 
@@ -154,7 +164,7 @@ Steps when ready to deploy:
 
 ## Result
 
-The MERN Student Management System (React + Vite frontend, Express + Mongoose backend, Docker configuration, and Render deployment blueprint) was implemented and verified locally end-to-end against MongoDB Server `9.0`. Docker container execution and public Render deployment remain pending prerequisites (Docker Desktop installation and explicit user approval).
+The MERN Student Management System (React + Vite frontend, Express + Mongoose backend, Docker Compose stack, and Render Blueprint) was verified both locally against MongoDB Server `9.0` and as a full multi-container Docker Compose stack (`mongo`, `backend`, `frontend` via Nginx) on GitHub Actions run `#52467990960`. Public Render deployment remains pending user authentication (Chrome remote debugging + Render/MongoDB Atlas setup).
 
 ## Viva Preparation
 

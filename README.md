@@ -42,8 +42,8 @@ All genuine runtime screenshots are saved in the root [`output/`](./output/) dir
 | 08 | [`Experiment-08-Mongosh-CRUD/`](./Experiment-08-Mongosh-CRUD/) | `insertMany`, `$gt`, `$set` update, and delete via `mongosh` | Pushed | Yes | Yes | Yes (`caf72c8`) |
 | 09 | [`Experiment-09-REST-API/`](./Experiment-09-REST-API/) | REST API using Express, Mongoose, and MongoDB | Pushed | Yes | Yes | Yes (`31873ef`) |
 | 10 | [`Experiment-10-Git-GitHub/`](./Experiment-10-Git-GitHub/) | Version control, `.gitignore`, README, and GitHub workflow | Pushed | Yes | Yes | Yes (`205b994`) |
-| 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Blocked | No (Docker/WSL2 not installed) | Pending | Yes (`3a2bfe6`) |
-| 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Pushed (Local Verified) | Yes (Local MERN); Docker/Render pending | Yes | Yes (`a5f4484`) |
+| 11 | [`Experiment-11-Docker/`](./Experiment-11-Docker/) | Dockerizing the Node.js & MongoDB API (Value Added) | Pushed (Verified) | Yes (Docker Engine `29.4.2` via GitHub Actions [#52467990960](https://github.com/Sakshamverma0193/FSD-Workshop-I-Experiments/actions/runs/52467990960)) | Yes | Yes |
+| 12 | [`Experiment-12-MERN-Student-System/`](./Experiment-12-MERN-Student-System/) | MERN Student Management System with Docker & Render (Value Added) | Pushed (Local + Docker Verified) | Yes (Local MERN + Docker Compose `v5.1.3`); Render pending | Yes | Yes |
 
 *Allowed statuses:* `Not started`, `In progress`, `Blocked`, `Implemented`, `Verified`, `Committed`, `Pushed`.
 
@@ -80,8 +80,9 @@ Genuine runtime output screenshots will be listed here as each experiment is ver
 - [`Experiment-09-PUT.png`](./output/Experiment-09-PUT.png) — Express/Mongoose `PUT /students/:id` (`200 OK`)
 - [`Experiment-09-DELETE.png`](./output/Experiment-09-DELETE.png) — Express/Mongoose `DELETE /students/:id` (`200 OK`)
 - [`Experiment-10.png`](./output/Experiment-10.png) — Git remote, sequential commit log, and `.env`/`node_modules` audit
-- `Experiment-11.png` — *Pending* (Docker Desktop / WSL2 not installed on this workstation; see [`Experiment-11-Docker/README.md`](./Experiment-11-Docker/README.md))
-- [`Experiment-12.png`](./output/Experiment-12.png) — Live MERN Student Management System UI displaying persisted MongoDB records
+- [`Experiment-11.png`](./output/Experiment-11.png) — Verified GitHub Actions real Docker Engine log (`#52467990960`: build, `mongo:7`, `docker ps`, `docker logs`, CRUD)
+- [`Experiment-12.png`](./output/Experiment-12.png) — Live local MERN Student Management System UI displaying persisted MongoDB records
+- [`Experiment-12-Docker.png`](./output/Experiment-12-Docker.png) — Verified GitHub Actions real Docker Compose stack log (`#52467990960`: `mongo`, `backend`, `frontend`)
 
 ## Git Workflow & Commit Convention
 
