@@ -1,0 +1,168 @@
+name: Docker Verification (Experiments 11 & 12)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/docker-verify.yml"
+      - "Experiment-11-Docker/**"
+      - "Experiment-12-MERN-Student-System/**"
+
+jobs:
+  experiment-11-docker:
+    name: Experiment 11 - Docker Build, Run & API Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Docker version and info
+        run: |
+          docker version
+          docker info --format 'ServerVersion={{.ServerVersion}} OS={{.OperatingSystem}} Arch={{.Architecture}} Driver={{.Driver}}'
+
+      - name: Build image, run MongoDB + API containers, and verify CRUD
+        working-directory: Experiment-11-Docker
+        run: |
+          set -euo pipefail
+          echo "=== 1. Creating Docker network ==="
+          docker network create fsd-net
+
+          echo "=== 2. Starting MongoDB container ==="
+          docker run -d --name mongo --network fsd-net mongo:7
+          for i in $(seq 1 30); do
+            if docker exec mongo mongosh --quiet --eval "db.adminCommand('ping').ok" | grep -q "1"; then
+              echo "MongoDB container is ready."
+              break
+            fi
+            sleep 1
+          done
+
+          echo "=== 3. Building Experiment 11 Docker image ==="
+          docker build -t fsd-student-api .
+
+          echo "=== 4. Running student-api container ==="
+          docker run -d --name student-api --network fsd-net -p 3000:3000 \
+            -e PORT=3000 \
+            -e MONGODB_URI=mongodb://mongo:27017/studentDB \
+            fsd-student-api
+
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/ >/dev/null 2>&1; then
+              echo "API container is responding on port 3000."
+              break
+            fi
+            sleep 1
+          done
+
+          echo "=== 5. docker ps ==="
+          docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}"
+
+          echo "=== 6. docker logs student-api ==="
+          docker logs student-api
+
+          echo "=== 7. Testing GET / ==="
+          curl -sf -i http://localhost:3000/ | head -n 12
+          echo ""
+
+          echo "=== 8. Testing GET /students (initial) ==="
+          curl -sf http://localhost:3000/students
+          echo ""
+
+          echo "=== 9. Testing POST /students ==="
+          CREATED=$(curl -sf -X POST -H "Content-Type: application/json" \
+            -d '{"rollNo":"DOCKER101","name":"Aarav","age":20,"branch":"ECE"}' \
+            http://localhost:3000/students)
+          echo "$CREATED"
+          STUDENT_ID=$(node -e "const d = JSON.parse(process.argv[1]); console.log(d._id);" "$CREATED")
+          echo "Created _id: $STUDENT_ID"
+
+          echo "=== 10. Testing PUT /students/$STUDENT_ID ==="
+          curl -sf -X PUT -H "Content-Type: application/json" \
+            -d '{"age":21}' \
+            "http://localhost:3000/students/$STUDENT_ID"
+          echo ""
+
+          echo "=== 11. Testing DELETE /students/$STUDENT_ID ==="
+          curl -sf -X DELETE "http://localhost:3000/students/$STUDENT_ID"
+          echo ""
+
+          echo "=== 12. Verifying empty list after DELETE ==="
+          curl -sf http://localhost:3000/students
+          echo ""
+
+      - name: Cleanup temporary containers and network
+        if: always()
+        run: |
+          docker stop student-api mongo 2>/dev/null || true
+          docker rm student-api mongo 2>/dev/null || true
+          docker network rm fsd-net 2>/dev/null || true
+
+  experiment-12-compose:
+    name: Experiment 12 - Docker Compose Stack Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Docker Compose version
+        run: docker compose version
+
+      - name: Validate and run docker compose stack
+        working-directory: Experiment-12-MERN-Student-System
+        run: |
+          set -euo pipefail
+          echo "=== 1. docker compose config ==="
+          docker compose config --quiet
+          echo "docker compose config: VALID"
+
+          echo "=== 2. Building and starting stack ==="
+          docker compose up -d --build
+
+          echo "=== 3. Waiting for backend /health ==="
+          for i in $(seq 1 45); do
+            if curl -sf http://localhost:5000/health >/dev/null 2>&1; then
+              echo "Backend /health is ready."
+              break
+            fi
+            sleep 2
+          done
+
+          echo "=== 4. Waiting for frontend on :5173 ==="
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:5173/ >/dev/null 2>&1; then
+              echo "Frontend is ready."
+              break
+            fi
+            sleep 1
+          done
+
+          echo "=== 5. docker compose ps ==="
+          docker compose ps
+
+          echo "=== 6. Backend logs ==="
+          docker compose logs backend --tail 20
+
+          echo "=== 7. GET /health with CORS check ==="
+          curl -sf -i -H "Origin: http://localhost:5173" http://localhost:5000/health | head -n 15
+          echo ""
+
+          echo "=== 8. Full CRUD persistence check ==="
+          CREATED=$(curl -sf -X POST -H "Content-Type: application/json" \
+            -d '{"rollNo":"COMP101","name":"Diya","age":21,"branch":"ECE"}' \
+            http://localhost:5000/api/students)
+          echo "POST: $CREATED"
+          STUDENT_ID=$(node -e "const d = JSON.parse(process.argv[1]); console.log(d._id);" "$CREATED")
+          echo "GET: $(curl -sf http://localhost:5000/api/students)"
+          echo "PUT: $(curl -sf -X PUT -H "Content-Type: application/json" -d '{"age":22}' "http://localhost:5000/api/students/$STUDENT_ID")"
+          echo "DELETE: $(curl -sf -X DELETE "http://localhost:5000/api/students/$STUDENT_ID")"
+          echo "GET after DELETE: $(curl -sf http://localhost:5000/api/students)"
+
+          echo "=== 9. Frontend HTML check ==="
+          curl -sf http://localhost:5173/ | grep -o "<title>.*</title>"
+
+      - name: Cleanup Compose stack
+        if: always()
+        working-directory: Experiment-12-MERN-Student-System
+        run: docker compose down -v
